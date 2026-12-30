@@ -75,6 +75,7 @@ function register(ctx) {
     dataLabel: (n) => (n > 1 ? `${n} mails Abritel lus` : '1 mail Abritel lu'),
     createService,
     isPlatform: isAbritel,
+    mappingKey: 'listingNumbers',
   });
 
   // specs/plugins/plugins-list-detail.md rule 16 — typed in the property sheet (declared last: the main mount stays the plugin's first).

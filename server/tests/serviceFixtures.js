@@ -24,7 +24,7 @@ function setup({
   const intakes = buildModel(db);
   const calls = { updates: [] };
   // date-literal-ok: an input of a pure function or of the injected clock, never compared with the real day
-  const inbox = mails || [{ messageId: '<m1@homeaway>', receivedAt: '2026-12-29T09:00:00.000Z', text: BOOKING_MAIL, replyTo: REPLY_TO, authenticated: true, ...mail }];
+  const inbox = mails || [{ messageId: '<m1@homeaway>', receivedAt: new Date(2026, 11, 29, 9).toISOString(), text: BOOKING_MAIL, replyTo: REPLY_TO, authenticated: true, ...mail }];
   const service = createIntakeService(withStoredUpdateBody({
     intakes,
     settings: {

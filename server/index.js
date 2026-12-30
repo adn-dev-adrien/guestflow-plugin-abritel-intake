@@ -6,14 +6,10 @@
 
 const sdk = require('../sdk');
 const { table } = require('./intakesModel');
-const { createIntakeService } = require('./intakeService');
+const { createIntakeService, isAbritel } = require('./intakeService');
 
 const id = 'abritel-intake';
 
-const validateHours = (v) => {
-  const n = Number(v);
-  return Number.isInteger(n) && n >= 1 && n <= 24 ? null : 'Une fréquence entre 1 et 24 heures.';
-};
 const validateListingNumbers = (v) => {
   try {
     const map = JSON.parse(v || '{}');
@@ -32,7 +28,6 @@ function register(ctx) {
     { key: 'senderAddress', supportLocked: true, default: 'sender@messages.homeaway.com' },
     { key: 'imapHost', supportLocked: true, default: '', validate: (v) => (!v || sdk.mailbox.resolveImapHost(ctx.core.settings.mailbox().host, v) === String(v).trim().toLowerCase() ? null : 'Un serveur du même domaine que le serveur d’envoi.') },
     { key: 'imapPort', supportLocked: true, default: '993' },
-    { key: 'pollEveryHours', default: '3', validate: validateHours },
     { key: 'listingNumbers', default: '{}', validate: validateMap },
     { key: 'autoApply', default: '1' },
     { key: 'senderDomains', supportLocked: true, default: '' },
@@ -79,6 +74,7 @@ function register(ctx) {
     bootDelayMs: 4 * 60 * 1000,
     dataLabel: (n) => (n > 1 ? `${n} mails Abritel lus` : '1 mail Abritel lu'),
     createService,
+    isPlatform: isAbritel,
   });
 
   // specs/plugins/plugins-list-detail.md rule 16 — typed in the property sheet (declared last: the main mount stays the plugin's first).

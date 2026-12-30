@@ -1,7 +1,7 @@
 {
   "id": "abritel-intake",
   "name": "Saisie Abritel",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Remplit les fiches Abritel depuis le mail de réservation.",
   "icon": "mail",
   "group": "sales-channels",
@@ -12,7 +12,7 @@
   ],
   "requires": [],
   "guestflow": ">=3.18.0",
-  "sdk": "^2.100.0",
+  "sdk": "^2.102.0",
   "changelog": {
     "1.0.0": [
       "Première version : le mail de réservation d’Abritel remplit la fiche iCal (voyageur, adresse e-mail relais, groupe, numéro de réservation, message et « Paiement plateforme »).",
@@ -22,6 +22,10 @@
     "1.1.0": [
       "Le mail est relevé à l’arrivée de la réservation dans le calendrier, et non plus à intervalle fixe ; le réglage « Relève toutes les (heures) » disparaît.",
       "Demande le SDK 2.100.0 de GuestFlow."
+    ],
+    "1.1.1": [
+      "Compatible avec cette version de GuestFlow.",
+      "Demande le SDK 2.102.0 de GuestFlow."
     ]
   }
 }
